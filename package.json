@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:all": "concurrently -k -n api,web -c green,cyan \"npm:server\" \"npm:dev\"",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm:server\" \"npm:dev:web\"",
+    "dev:web": "vite",
+    "dev:all": "npm run dev",
     "server": "node server/index.mjs",
     "build": "vite build",
     "lint": "eslint .",
