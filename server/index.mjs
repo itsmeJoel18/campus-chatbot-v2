@@ -953,16 +953,20 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.post('/api/chat', async (req, res) => {
-  const { message, history = [] } = req.body ?? {};
+  const { message, history: rawHistory = [] } = req.body ?? {};
   if (typeof message !== 'string' || !message.trim() || message.length > 1000) {
     return res.status(400).json({ error: 'Message must be 1–1000 characters.' });
   }
-  if (!Array.isArray(history) || history.length > 10 ||
-      !history.every(item => item && ['user', 'model'].includes(item.role) &&
-        typeof item.text === 'string' && item.text.trim() && item.text.length <= 2000)) {
+  if (!Array.isArray(rawHistory) || rawHistory.length > 10 ||
+      !rawHistory.every(item => item && ['user', 'model'].includes(item.role) &&
+        typeof item.text === 'string' && item.text.trim())) {
     return res.status(400).json({ error: 'Invalid chat history.' });
   }
 
+  const history = rawHistory.map((item) => ({
+    role: item.role,
+    text: item.text.slice(0, 2000),
+  }));
   const question = message.trim();
 
   if (ai) {

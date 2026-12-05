@@ -108,7 +108,7 @@ export default function CampusChatbot() {
     const history = messages
       .filter((message) => !message.isWelcome)
       .slice(-10)
-      .map(({ role, text }) => ({ role, text }));
+      .map(({ role, text }) => ({ role, text: text.slice(0, 2000) }));
 
     setMessages((prev) => [...prev, { role: 'user', text: question }]);
     setInput('');
